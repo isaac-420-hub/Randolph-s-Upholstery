@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
 
 export const NAV = [
   { label: "Home", href: "/" },
@@ -27,8 +29,7 @@ export const BUSINESS = {
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=573+Washington+Street,+Whitman,+MA+02382",
   timeZone: "America/New_York",
-  /** [openMin, closeMin) shop-local minutes; index 0 = Sunday; null = closed.
-   *  Hours per current website; one directory differs → [Confirm with client]. */
+  /** [openMin, closeMin) shop-local minutes; index 0 = Sunday; null = closed. */
   hours: [
     null,
     null,
@@ -45,7 +46,6 @@ const WEEKDAY_INDEX: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, 
 
 export type OpenStatus = { isOpen: boolean; pill: "Open now" | "Closed"; detail: string; ariaLabel: string };
 
-/** Shop wall clock via Intl + timeZone — correct from any viewer zone (Tokyo test). */
 function shopNow(now: Date): { day: number; minutes: number } {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: BUSINESS.timeZone,
@@ -67,8 +67,6 @@ function fmtTime(min: number): string {
   return `${h12}:${String(min % 60).padStart(2, "0")} ${h24 >= 12 ? "pm" : "am"}`;
 }
 
-/** Tue 12:00 ET → open, closes 5:00 pm · Sat 15:30 ET → closed, opens Tuesday
- *  10:00 am (skips Sun+Mon) · Mon 09:00 ET → opens tomorrow 10:00 am. */
 export function getOpenStatus(now: Date = new Date()): OpenStatus {
   const { day, minutes } = shopNow(now);
   const today = BUSINESS.hours[day];
@@ -88,7 +86,6 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
   return { isOpen: false, pill: "Closed", detail: "hours [Confirm with client]", ariaLabel: "Closed" };
 }
 
-/** Single shared hook: header, footer, hero and Contact all reuse this. */
 export function useOpenStatus(): OpenStatus | null {
   const [status, setStatus] = useState<OpenStatus | null>(null);
   useEffect(() => {

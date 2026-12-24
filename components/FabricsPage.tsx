@@ -312,7 +312,6 @@ function SectionNav() {
           <a href="#yardage" onClick={(e) => jump(e, "yardage")} aria-current={active === "yardage" ? "true" : undefined}
             className={`fb-jump-link ${active === "yardage" ? "fb-jump-active" : ""}`}>Yardage Estimator</a>
         </div>
-        <Link href="/free-estimate" className="fb-btn-p fb-jump-cta">Free Estimate</Link>
       </div>
     </nav>
   );
