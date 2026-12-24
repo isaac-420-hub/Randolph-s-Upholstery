@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BUSINESS, ESTIMATE_HREF, FONT_URL, NAV, useOpenStatus } from "@/lib/site";
+import { BUSINESS, ESTIMATE_HREF, NAV, useOpenStatus } from "@/lib/site";
 
 declare module "react" {
   interface StyleHTMLAttributes<T> { href?: string; precedence?: string }
@@ -62,7 +62,6 @@ export default function SiteFooter() {
     <>
       <footer className="sf-theme border-t border-[#B98A3E]/20 bg-[#16110E] pb-[calc(84px_+_env(safe-area-inset-bottom))] md:pb-0">
         <style href="sf-footer-css" precedence="medium">{CSS}</style>
-        <link rel="stylesheet" precedence="default" href={FONT_URL} />
 
         <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-10">
           <div>
@@ -176,9 +175,9 @@ const CSS = `
 .sf-theme{
   --sf-burgundy:#7A1F2B; --sf-burgundy-deep:#5E1620; --sf-walnut:#6B4A32;
   --sf-brass:#B98A3E; --sf-brass-soft:#D8B36A; --sf-linen:#FAF6EF; --sf-deep:#1D1714;
-  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--sf-linen);
+  font-family:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--sf-linen);
 }
-.sf-serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.sf-serif{font-family:var(--font-playfair),Georgia,"Times New Roman",serif}
 .sf-theme ::selection{background:var(--sf-burgundy);color:var(--sf-linen)}
 .sf-theme a:focus-visible{outline:2px solid var(--sf-brass);outline-offset:2px}
 .sf-btn-p{background:linear-gradient(160deg,#8A2433,#7A1F2B 55%,#5E1620);color:var(--sf-linen);text-decoration:none;

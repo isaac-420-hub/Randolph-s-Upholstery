@@ -52,8 +52,6 @@ const IMG_BEFORE = "/images/gallery/img-before8.webp";
 const IMG_AFTER = "/images/gallery/img-after8.webp";
 const IMG_CTA = "/images/Home/img-cta.webp";
 
-const FONT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* ------------------------------ SVG icons ------------------------------ */
 
 function Icon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
@@ -483,7 +481,6 @@ export function HomeSections() {
   return (
     <>
       <style href="hs-home-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
       <TrustStrip />
       <BeforeAfterSection />
       <ServicesOverview />
@@ -505,8 +502,8 @@ const CSS = `
   --hs-burgundy:#7A1F2B; --hs-burgundy-deep:#5E1620; --hs-walnut:#6B4A32;
   --hs-brass:#B98A3E; --hs-brass-soft:#D8B36A; --hs-linen:#FAF6EF; --hs-deep:#1D1714;
   --hs-bg:#241C18;
-  --hs-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --hs-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hs-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --hs-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .hs-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.hs-inner{padding:0 28px}}

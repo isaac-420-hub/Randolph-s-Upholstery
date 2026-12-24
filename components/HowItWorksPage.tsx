@@ -43,9 +43,6 @@ const STYLE_GUIDE = [
 
 const BRANDS = ["Robert Allen", "Kravet", "Duralee", "Greenhouse", "Charlotte Fabrics", "Stroheim"];
 
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* ------------------------------ icons ------------------------------ */
 
 function Icon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
@@ -406,7 +403,6 @@ export default function HowItWorksPage() {
   return (
     <>
       <style href="hw-how-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
       <ProcessHero />
       <SectionNav />
       <ProcessSteps />
@@ -424,8 +420,8 @@ const CSS = `
   --hw-burgundy:#7A1F2B; --hw-burgundy-deep:#5E1620; --hw-walnut:#6B4A32;
   --hw-brass:#B98A3E; --hw-brass-soft:#D8B36A; --hw-linen:#FAF6EF; --hw-deep:#1D1714;
   --hw-bg:#241C18;
-  --hw-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --hw-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hw-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --hw-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .hw-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.hw-inner{padding:0 28px}}

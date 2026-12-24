@@ -14,9 +14,6 @@ export const NAV = [
 
 export const ESTIMATE_HREF = "/free-estimate";
 
-export const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 export const BUSINESS = {
   name: "Randolph's Upholstery & Interiors",
   tagline: "Whitman, Massachusetts",

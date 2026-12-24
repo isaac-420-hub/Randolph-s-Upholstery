@@ -57,9 +57,6 @@ const FAQS = [
   { q: "How is fabric yardage calculated?", a: "Yardage depends on piece type, style and pattern repeat. The Fabric page estimator gives example quantities only; the shop measures your furniture and confirms the final yardage. Specific allowances: [Confirm with client]." },
 ];
 
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* ------------------------------ types ------------------------------ */
 
 type Piece = { id: number; type: string; qty: number; conditions: string[] };
@@ -363,7 +360,6 @@ export default function FreeEstimatePage() {
   return (
     <>
       <style href="fe-estimate-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
 
       <section className="fe-hero">
         <div aria-hidden className="fe-glow fe-glow--brass" />
@@ -670,8 +666,8 @@ const CSS = `
   --fe-burgundy:#7A1F2B; --fe-burgundy-deep:#5E1620; --fe-walnut:#6B4A32;
   --fe-brass:#B98A3E; --fe-brass-soft:#D8B36A; --fe-linen:#FAF6EF; --fe-deep:#1D1714;
   --fe-bg:#241C18;
-  --fe-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --fe-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fe-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --fe-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .fe-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.fe-inner{padding:0 28px}}

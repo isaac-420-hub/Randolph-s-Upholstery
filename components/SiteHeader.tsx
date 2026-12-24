@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS, ESTIMATE_HREF, FONT_URL, NAV, useOpenStatus } from "@/lib/site";
+import { BUSINESS, ESTIMATE_HREF, NAV, useOpenStatus } from "@/lib/site";
 
 declare module "react" {
   interface StyleHTMLAttributes<T> { href?: string; precedence?: string }
@@ -81,7 +81,6 @@ export default function SiteHeader() {
   return (
     <header className="sh-theme sticky top-0 z-40 border-b border-[#B98A3E]/20 bg-[#1D1714]/90 backdrop-blur-md">
       <style href="sh-header-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
 
       {/* Balanced padding: not too tight, not too wide */}
       <div className="flex w-full flex-nowrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-10 xl:gap-5">
@@ -166,9 +165,9 @@ const CSS = `
 .sh-theme{
   --sh-burgundy:#7A1F2B; --sh-burgundy-deep:#5E1620; --sh-walnut:#6B4A32;
   --sh-brass:#B98A3E; --sh-brass-soft:#D8B36A; --sh-linen:#FAF6EF; --sh-deep:#1D1714;
-  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--sh-linen);
+  font-family:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--sh-linen);
 }
-.sh-serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.sh-serif{font-family:var(--font-playfair),Georgia,"Times New Roman",serif}
 .sh-theme ::selection{background:var(--sh-burgundy);color:var(--sh-linen)}
 .sh-theme a:focus-visible,.sh-theme button:focus-visible{outline:2px solid var(--sh-brass);outline-offset:2px}
 .sh-btn-p{background:linear-gradient(160deg,#8A2433,#7A1F2B 55%,#5E1620);color:var(--sh-linen);text-decoration:none;

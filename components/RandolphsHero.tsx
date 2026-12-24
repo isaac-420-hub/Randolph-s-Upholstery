@@ -24,9 +24,6 @@ const BUSINESS = {
   trust: ["Master Upholsterer", "In the trade since 1973", "Whitman, MA"],
 };
 
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* All images MUST start with "/" so they resolve to /public on the Next dev/prod server */
 const IMG_ARCH = "/images/Home/home-hero.webp";
 const IMG_BEFORE = "/images/Home/befor-home.webp";
@@ -75,8 +72,8 @@ const CSS = `
   --rh-burgundy:#7A1F2B; --rh-burgundy-deep:#5E1620; --rh-walnut:#6B4A32;
   --rh-brass:#B98A3E; --rh-brass-soft:#D8B36A; --rh-linen:#FAF6EF;
   --rh-espresso:#2A2422; --rh-deep:#1D1714;
-  --rh-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --rh-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rh-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --rh-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
   position:relative; overflow:hidden; isolation:isolate;
   font-family:var(--rh-sans); color:var(--rh-linen);
   background-color:#241C18;
@@ -224,7 +221,6 @@ export default function RandolphsHero() {
   return (
     <section className="rh-root" aria-label="Randolph's Upholstery and Interiors introduction">
       <style href="rh-hero-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
 
       <div aria-hidden className="rh-glow rh-glow--brass" />
       <div aria-hidden className="rh-glow rh-glow--wine" />

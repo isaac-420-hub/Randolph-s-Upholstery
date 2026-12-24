@@ -48,9 +48,6 @@ const TIMELINE = [
 
 const IMG_CTA = "images/Home/img-cta.webp";
 
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* ------------------------------ icons ------------------------------ */
 
 function Icon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
@@ -247,7 +244,6 @@ export default function OurStoryPage() {
   return (
     <>
       <style href="os-story-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
       <StoryHero />
       <TimelineSection />
       <BackgroundSection />
@@ -264,8 +260,8 @@ const CSS = `
   --os-burgundy:#7A1F2B; --os-burgundy-deep:#5E1620; --os-walnut:#6B4A32;
   --os-brass:#B98A3E; --os-brass-soft:#D8B36A; --os-linen:#FAF6EF; --os-deep:#1D1714;
   --os-bg:#241C18;
-  --os-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --os-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --os-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --os-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .os-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.os-inner{padding:0 28px}}

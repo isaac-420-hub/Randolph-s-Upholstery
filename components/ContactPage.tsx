@@ -39,9 +39,6 @@ const DIRECTIONS_URL =
 const IMG_CTA = "images/Home/img-cta.webp";
 
 const DRAFT_KEY = "rui-contact-draft";
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 type Draft = { name: string; email: string; phone: string; message: string };
 
 /* ------------------------------ icons ------------------------------ */
@@ -488,7 +485,6 @@ export default function ContactPage() {
   return (
     <>
       <style href="ct-contact-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
       <ContactHero />
       <ContactInfoCards />
       <ShopHours />
@@ -506,8 +502,8 @@ const CSS = `
   --ct-burgundy:#7A1F2B; --ct-burgundy-deep:#5E1620; --ct-walnut:#6B4A32;
   --ct-brass:#B98A3E; --ct-brass-soft:#D8B36A; --ct-linen:#FAF6EF; --ct-deep:#1D1714;
   --ct-bg:#241C18;
-  --ct-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --ct-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ct-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --ct-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .ct-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.ct-inner{padding:0 28px}}

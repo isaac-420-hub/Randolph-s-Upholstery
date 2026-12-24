@@ -87,9 +87,6 @@ const PREFILL_KEY = "rui-estimate-prefill";
 const IMG_CTA = "images/Home/img-cta.webp";
 
 const NAV_IDS = ["finder", "yardage"] as const;
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
-
 /* ------------------------------ icons ------------------------------ */
 
 function Icon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
@@ -550,7 +547,6 @@ export default function FabricsPage() {
   return (
     <>
       <style href="fb-fabrics-css" precedence="medium">{CSS}</style>
-      <link rel="stylesheet" precedence="default" href={FONT_URL} />
       <FabricsHero />
       <SectionNav />
       <FinderSection />
@@ -567,8 +563,8 @@ const CSS = `
   --fb-burgundy:#7A1F2B; --fb-burgundy-deep:#5E1620; --fb-walnut:#6B4A32;
   --fb-brass:#B98A3E; --fb-brass-soft:#D8B36A; --fb-linen:#FAF6EF; --fb-deep:#1D1714;
   --fb-bg:#241C18;
-  --fb-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --fb-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fb-serif:var(--font-playfair),Georgia,"Times New Roman",serif;
+  --fb-sans:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .fb-inner{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 @media(min-width:640px){.fb-inner{padding:0 28px}}
