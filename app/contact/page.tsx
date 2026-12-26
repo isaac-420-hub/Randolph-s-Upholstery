@@ -1,11 +1,13 @@
+import { Metadata } from "next";
 import ContactPage from "@/components/ContactPage";
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Randolph's Upholstery & Interiors | Whitman, MA",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact the Workshop — 781-447-3111",
   description:
-    "Visit, call or email Randolph's Upholstery & Interiors at 573 Washington Street, Whitman, MA 02382 — see today's shop hours, get directions, or send a message.",
-};
+    "Visit 573 Washington Street, Whitman MA, call 781-447-3111 or toll-free 800-504-7771, email rui599@verizon.net. See today's shop hours and directions.",
+  path: "/contact",
+});
 
 export default function Page() {
   return <ContactPage />;

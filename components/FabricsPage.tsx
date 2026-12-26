@@ -2,10 +2,21 @@
 
 /**
  * Randolph's Upholstery & Interiors — Fabrics page.
- * Fabric Finder: style + use filters, aria-live count, clear, empty state,
- *   shareable URL params, back/forward via popstate.
- * Yardage Estimator: multi-piece, quantities, +20% large pattern, round UP to
- *   next half yard, exact disclaimer, prefill handoff to /free-estimate.
+ *
+ * SECTION 1: Fabric Finder — style + use filters, aria-live count, clear,
+ *   empty state, shareable URL params, back/forward via popstate.
+ *
+ * SECTION 2: Website Fabric Offer — 20% off upholstery fabric and 10% off
+ *   drapery fabric when mentioning the website. Marked [Confirm with client]
+ *   because current validity has not been verified.
+ *
+ * SECTION 3: DIY Fabric — dedicated section explaining fabric is available
+ *   for customers' own DIY projects, with links to /contact and /free-estimate.
+ *
+ * SECTION 4: Yardage Estimator — multi-piece, quantities, +20% large pattern,
+ *   round UP to next half yard, exact disclaimer, prefill handoff to
+ *   /free-estimate.
+ *
  * Custom animated listbox selects (chevron contained, correct layering above
  * cards), no internal section labels, photo-backed final CTA.
  */
@@ -84,9 +95,23 @@ const PIECE_OPTIONS = PIECE_TYPES.map((t) => ({ value: t, label: PIECE_LABEL[t],
 
 const DISCLAIMER = "Example only – the shop will measure your furniture and confirm";
 const PREFILL_KEY = "rui-estimate-prefill";
-const IMG_CTA = "images/Home/img-cta.webp";
+const IMG_CTA = "/images/Home/img-cta.webp";
 
 const NAV_IDS = ["finder", "yardage"] as const;
+
+/**
+ * Website fabric offer — original brief states 20% off upholstery fabric and
+ * 10% off drapery fabric when mentioning the website. Current validity has not
+ * been confirmed, so the offer is marked [Confirm with client] and no
+ * expiration date, restrictions, or additional terms are invented.
+ */
+const FABRIC_OFFER = {
+  upholstery: { discount: "20%", label: "Upholstery fabric" },
+  drapery:    { discount: "10%", label: "Drapery fabric" },
+  condition:  "when you mention the website",
+  status:     "[Confirm with client]" as const,
+};
+
 /* ------------------------------ icons ------------------------------ */
 
 function Icon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
@@ -106,6 +131,9 @@ function Icon({ name, className = "w-5 h-5" }: { name: string; className?: strin
     case "empty": return (<svg className={className} {...c}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /><path d="M8.5 11h5" /></svg>);
     case "link": return (<svg className={className} {...c}><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5" /></svg>);
     case "reset": return (<svg className={className} {...c}><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>);
+    case "tag": return (<svg className={className} {...c}><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z" /><circle cx="8" cy="8" r="1.5" /></svg>);
+    case "scissors": return (<svg className={className} {...c}><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.5 20 19" /><path d="M8.5 16.5 20 5" /></svg>);
+    case "info": return (<svg className={className} {...c}><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>);
     default: return null;
   }
 }
@@ -396,7 +424,117 @@ function FinderSection() {
           <div className="fb-brands-list">
             {BRANDS.map((b) => <span key={b} className="fb-brand">{b}</span>)}
           </div>
-          <p className="fb-brands-note">Current brand availability: [Confirm with client]</p>
+          <p className="fb-brands-note">Current brand availability: {FABRIC_OFFER.status}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ website fabric offer ------------------------------ */
+
+function WebsiteOfferSection() {
+  const [ref, v] = useReveal<HTMLElement>();
+  return (
+    <section ref={ref} className="fb-section fb-section--offer">
+      <div className="fb-inner">
+        <div className={`fb-offer-card ${v ? "fb-reveal" : ""}`}>
+          <p className="fb-offer-eyebrow">
+            <Icon name="tag" className="w-4 h-4" />
+            Website fabric offer
+          </p>
+          <h2 className="fb-h2">A Discount When You Mention the Website</h2>
+          <p className="fb-offer-sub">
+            The original project brief records two discounts that were offered to
+            visitors who mentioned the website:
+          </p>
+          <div className="fb-offer-grid">
+            <div className="fb-offer-item">
+              <span className="fb-offer-pct">{FABRIC_OFFER.upholstery.discount}</span>
+              <span className="fb-offer-label">off {FABRIC_OFFER.upholstery.label}</span>
+            </div>
+            <div className="fb-offer-item">
+              <span className="fb-offer-pct">{FABRIC_OFFER.drapery.discount}</span>
+              <span className="fb-offer-label">off {FABRIC_OFFER.drapery.label}</span>
+            </div>
+          </div>
+          <p className="fb-offer-condition">
+            Applied when you mention the website.
+          </p>
+          <div className="fb-offer-notice">
+            <Icon name="info" className="w-4 h-4" />
+            <span>
+              Current validity of this offer: <strong>{FABRIC_OFFER.status}</strong>.
+              No expiration date, restrictions, or additional terms are shown here
+              until the shop confirms them.
+            </span>
+          </div>
+          <div className="fb-cta-row fb-cta-row--center">
+            <Link href="/free-estimate" className="fb-btn-p">
+              Ask about the offer <Icon name="arrow" className="w-4 h-4" />
+            </Link>
+            <a href="tel:+17814473111" className="fb-btn-g">
+              <Icon name="ruler" className="w-4 h-4" /> Call the workshop
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ DIY fabric ------------------------------ */
+
+function DiyFabricSection() {
+  const [ref, v] = useReveal<HTMLElement>();
+  return (
+    <section ref={ref} id="diy" className="fb-section fb-section--alt">
+      <div className="fb-inner fb-diy-in">
+        <div className={`fb-diy-copy ${v ? "fb-reveal" : ""}`}>
+          <p className="fb-eyebrow">For your own projects</p>
+          <h2 className="fb-h2">Fabric for DIY Projects</h2>
+          <p className="fb-sub">
+            You do not have to have us do the work to buy the fabric. Randolph&apos;s
+            Upholstery &amp; Interiors sells fabric to customers who want to tackle
+            their own reupholstery, cushion refill, or home-sewing projects.
+          </p>
+          <ul className="fb-diy-list">
+            <li>
+              <span className="fb-diy-icon"><Icon name="scissors" className="w-4 h-4" /></span>
+              <span>Bring a swatch, a photo, or just an idea — the shop will help you pick a fabric that suits the piece and the room.</span>
+            </li>
+            <li>
+              <span className="fb-diy-icon"><Icon name="ruler" className="w-4 h-4" /></span>
+              <span>Use the Yardage Estimator on this page to plan how much fabric you may need before you visit.</span>
+            </li>
+            <li>
+              <span className="fb-diy-icon"><Icon name="link" className="w-4 h-4" /></span>
+              <span>Ask about availability, widths, and whether a fabric is suitable for your project — no minimum order is published here.</span>
+            </li>
+          </ul>
+          <div className="fb-cta-row">
+            <Link href="/contact" className="fb-btn-p">
+              Ask about fabric selection <Icon name="arrow" className="w-4 h-4" />
+            </Link>
+            <Link href="/free-estimate" className="fb-btn-g">
+              Get a free estimate <Icon name="arrow" className="w-4 h-4" />
+            </Link>
+          </div>
+          <p className="fb-diy-note">
+            Prices, minimum orders, and in-stock availability are not published on
+            this site — contact the shop directly for current details.
+          </p>
+        </div>
+        <div className={`fb-diy-visual ${v ? "fb-reveal" : ""}`} style={{ animationDelay: "0.15s" }}>
+          <div className="fb-swatch-stack">
+            <span className="fb-sw fb-sw-1" />
+            <span className="fb-sw fb-sw-2" />
+            <span className="fb-sw fb-sw-3" />
+            <span className="fb-sw fb-sw-4" />
+            <span className="fb-sw fb-sw-5" />
+            <span className="fb-sw fb-sw-6" />
+          </div>
+          <p className="fb-swatch-cap"><Icon name="swatch" className="w-4 h-4" /> Swatch library in the workshop</p>
         </div>
       </div>
     </section>
@@ -550,6 +688,8 @@ export default function FabricsPage() {
       <FabricsHero />
       <SectionNav />
       <FinderSection />
+      <WebsiteOfferSection />
+      <DiyFabricSection />
       <YardageSection />
       <FinalCTA />
     </>
@@ -585,6 +725,14 @@ const CSS = `
 @media(min-width:768px){.fb-section{padding:96px 0}}
 .fb-section--alt{background-color:#201814}
 .fb-section + .fb-section{border-top:1px solid rgba(185,138,62,.14)}
+
+/* offer section — distinct warm burgundy band */
+.fb-section--offer{
+  background-color:#2A1818;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(185,138,62,.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(122,31,43,.25), transparent 65%);
+}
 
 .fb-glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
 .fb-glow--brass{top:-140px;right:-10%;width:440px;height:440px;background:rgba(185,138,62,.09)}
@@ -680,7 +828,7 @@ const CSS = `
 .fb-tex-chenille{background:repeating-linear-gradient(0deg,#8a6a48 0 4px,#6B4A32 4px 8px)}
 .fb-tex-sunbrella{background:repeating-linear-gradient(90deg,#B98A3E 0 14px,#FAF6EF 14px 28px)}
 
-/* custom select + layering (open list above cards below) */
+/* custom select + layering */
 .fb-sel{position:relative;z-index:1;min-width:0}
 .fb-sel--open{z-index:60}
 .fb-sel-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
@@ -718,7 +866,7 @@ const CSS = `
 .fb-sel-opt--selected .fb-sel-opt-hint{color:var(--fb-brass-soft)}
 .fb-sel-opt-check{flex:none;color:var(--fb-brass-soft)}
 
-/* finder controls — lifted stacking context so dropdowns paint over the grid */
+/* finder controls */
 .fb-controls{position:relative;z-index:20;display:grid;gap:14px;align-items:end;grid-template-columns:1fr;
   margin-bottom:28px;padding:18px;border-radius:14px;background:rgba(29,23,20,.6);
   border:1px solid rgba(185,138,62,.22);backdrop-filter:blur(8px)}
@@ -773,7 +921,52 @@ const CSS = `
 .fb-brand:hover{background:rgba(185,138,62,.18);border-color:var(--fb-brass);color:var(--fb-brass-soft)}
 .fb-brands-note{margin:12px 0 0;font-size:12px;color:rgba(250,246,239,.55)}
 
-/* yardage — controls lifted above the sticky result card */
+/* offer banner */
+.fb-offer-card{position:relative;max-width:900px;margin:0 auto;padding:40px 32px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(122,31,43,.55),rgba(29,23,20,.85));
+  border:1px solid rgba(185,138,62,.45);backdrop-filter:blur(8px);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7);text-align:center}
+.fb-offer-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--fb-brass-soft);
+  padding:6px 16px;border-radius:999px;background:rgba(185,138,62,.15);border:1px solid rgba(185,138,62,.4)}
+.fb-offer-sub{margin:0 auto 24px;max-width:56ch;font-size:15px;line-height:1.7;color:rgba(250,246,239,.8)}
+.fb-offer-grid{display:grid;gap:16px;grid-template-columns:1fr;margin:0 auto 24px;max-width:520px}
+@media(min-width:640px){.fb-offer-grid{grid-template-columns:repeat(2,1fr)}}
+.fb-offer-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 18px;
+  border-radius:14px;background:rgba(29,23,20,.55);border:1px solid rgba(185,138,62,.3)}
+.fb-offer-pct{font-family:var(--fb-serif);font-size:clamp(2.4rem,6vw,3.4rem);font-weight:500;
+  color:var(--fb-brass-soft);line-height:1}
+.fb-offer-label{font-size:14px;font-weight:600;color:var(--fb-linen)}
+.fb-offer-condition{margin:0 0 20px;font-size:14px;color:rgba(250,246,239,.75)}
+.fb-offer-notice{display:flex;align-items:flex-start;gap:12px;margin:0 auto 28px;max-width:640px;
+  padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.55;
+  color:rgba(250,246,239,.8);background:rgba(185,138,62,.1);border:1px dashed rgba(185,138,62,.5);text-align:left}
+.fb-offer-notice strong{color:var(--fb-brass-soft)}
+
+/* DIY fabric */
+.fb-diy-in{display:grid;gap:48px;align-items:center;grid-template-columns:1fr}
+@media(min-width:1024px){.fb-diy-in{grid-template-columns:1.1fr .9fr;gap:64px}}
+.fb-diy-list{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.fb-diy-list li{display:flex;gap:14px;align-items:flex-start;font-size:14px;line-height:1.6;color:rgba(250,246,239,.8)}
+.fb-diy-icon{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(185,138,62,.12);
+  border:1px solid rgba(185,138,62,.35);color:var(--fb-brass-soft);
+  display:flex;align-items:center;justify-content:center}
+.fb-diy-note{margin:20px 0 0;font-size:12px;color:rgba(250,246,239,.55);font-style:italic}
+.fb-diy-visual{position:relative}
+.fb-swatch-stack{position:relative;aspect-ratio:1/1;max-width:340px;margin:0 auto}
+.fb-sw{position:absolute;border-radius:14px;box-shadow:0 16px 32px -12px rgba(0,0,0,.6);
+  border:1px solid rgba(250,246,239,.1);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.fb-swatch-stack:hover .fb-sw{transform:translateY(-6px) rotate(0deg) !important}
+.fb-sw-1{inset:0 30% 30% 0;background:linear-gradient(135deg,#8A2433,#5E1620);transform:rotate(-6deg)}
+.fb-sw-2{inset:0 0 40% 30%;background:repeating-linear-gradient(45deg,#6B4A32 0 5px,#57392A 5px 10px);transform:rotate(-3deg)}
+.fb-sw-3{inset:30% 0 0 30%;background:repeating-linear-gradient(0deg,#B98A3E 0 3px,#9C722C 3px 6px);transform:rotate(2deg)}
+.fb-sw-4{inset:30% 30% 0 0;background:repeating-linear-gradient(90deg,#FAF6EF 0 2px,#ECE2CF 2px 4px);transform:rotate(5deg)}
+.fb-sw-5{inset:40% 10% 10% 40%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),transparent 45%),linear-gradient(135deg,#4A6B7A,#2C4048);transform:rotate(-4deg)}
+.fb-sw-6{inset:10% 40% 40% 10%;background:repeating-linear-gradient(0deg,#8B6F47 0 4px,#6B5234 4px 8px);transform:rotate(4deg)}
+.fb-swatch-cap{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;
+  font-size:13px;color:rgba(250,246,239,.6)}
+
+/* yardage */
 .fb-yard-in{display:grid;gap:28px;grid-template-columns:1fr;align-items:start}
 @media(min-width:1024px){.fb-yard-in{grid-template-columns:1.15fr .85fr;gap:36px}
   .fb-result{position:sticky;top:140px}}
@@ -838,14 +1031,14 @@ const CSS = `
 .fb-result-note{margin:12px 0 0;font-size:12px;line-height:1.5;color:rgba(250,246,239,.55)}
 
 /* final CTA with photo background */
-.fb-final{padding:100px 0}
+.fb-final{position:relative;padding:100px 0}
 @media(min-width:768px){.fb-final{padding:128px 0}}
 .fb-final-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .fb-final-overlay{position:absolute;inset:0;z-index:1;
   background:linear-gradient(135deg,rgba(29,23,20,.93) 0%,rgba(122,31,43,.78) 50%,rgba(29,23,20,.93) 100%)}
 .fb-final-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.fb-final-in{max-width:760px;margin:0 auto;text-align:center}
+.fb-final-in{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:2}
 .fb-final-sub{margin:16px auto 0;max-width:56ch;font-size:16px;line-height:1.7;color:rgba(250,246,239,.85)}
 
 .fb-inner a:focus-visible,.fb-inner button:focus-visible,.fb-jump a:focus-visible{outline:2px solid var(--fb-brass);outline-offset:2px}

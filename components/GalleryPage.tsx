@@ -6,6 +6,10 @@
  * entirely from /public/images/gallery — no CDN fallback, no external
  * image URLs. Category filtering, accessible lightbox with focus restore,
  * shareable ?cat= URL.
+ *
+ * Slider geometry: base layer = BEFORE (visible left of the handle),
+ * overlay layer = AFTER clipped with inset(0 0 0 pos%) so it shows only
+ * RIGHT of the handle. This keeps card preview and lightbox consistent.
  */
 
 import Link from "next/link";
@@ -162,13 +166,20 @@ function useUrlCategory() {
 
 /* ------------------------------ comparison slider ------------------------------ */
 
+/**
+ * BEFORE fills the frame as the base layer (visible LEFT of the handle).
+ * AFTER sits on top and is clipped with inset(0 0 0 pos%) so only the
+ * RIGHT side of the handle shows it. Dragging the handle moves the split.
+ */
 function CompareSlider({ item, large = false }: { item: GalleryItem; large?: boolean }) {
   const [pos, setPos] = useState(50);
   return (
     <div className={`gl-compare ${large ? "gl-compare--large" : ""}`}>
-      <img className="gl-compare-img" src={item.before} alt={item.beforeAlt} loading={large ? "eager" : "lazy"} decoding="async" />
-      <div className="gl-compare-after" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img className="gl-compare-img" src={item.after} alt={item.afterAlt} loading={large ? "eager" : "lazy"} decoding="async" />
+      <img className="gl-compare-img" src={item.before} alt={item.beforeAlt}
+        loading={large ? "eager" : "lazy"} decoding="async" />
+      <div className="gl-compare-after" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
+        <img className="gl-compare-img" src={item.after} alt={item.afterAlt}
+          loading={large ? "eager" : "lazy"} decoding="async" />
       </div>
       <div aria-hidden className="gl-compare-line" style={{ left: `${pos}%` }}>
         <span className="gl-compare-knob"><i /><i /></span>

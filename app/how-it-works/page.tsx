@@ -1,11 +1,13 @@
+import { Metadata } from "next";
 import HowItWorksPage from "@/components/HowItWorksPage";
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How Upholstery Restoration Works | Randolph's | Whitman, MA",
+export const metadata: Metadata = buildPageMetadata({
+  title: "How Our Upholstery Process Works",
   description:
-    "See the eight-step upholstery restoration process at Randolph's in Whitman, MA — from stripping old fabric to final inspection, plus pickup and delivery.",
-};
+    "Eight careful steps from stripped frame to finished piece, plus guidance on fabric selection, yardage, and pickup or delivery for the Whitman workshop.",
+  path: "/how-it-works",
+});
 
 export default function Page() {
   return <HowItWorksPage />;

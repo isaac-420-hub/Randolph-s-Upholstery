@@ -9,7 +9,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS, useOpenStatus } from "@/lib/site";
+import { BUSINESS } from "@/lib/site";
+import { useOpenStatus } from "@/lib/site-status";
 
 declare module "react" {
   interface StyleHTMLAttributes<T> { href?: string; precedence?: string }

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS, ESTIMATE_HREF, NAV, useOpenStatus } from "@/lib/site";
+import { BUSINESS, ESTIMATE_HREF, NAV } from "@/lib/site";
+import { useOpenStatus } from "@/lib/site-status";
 
 declare module "react" {
   interface StyleHTMLAttributes<T> { href?: string; precedence?: string }

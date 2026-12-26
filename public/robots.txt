@@ -1,0 +1,18 @@
+# robots.txt for Randolph's Upholstery & Interiors
+User-agent: *
+Allow: /
+
+# Public pages
+Allow: /services
+Allow: /how-it-works
+Allow: /fabrics
+Allow: /gallery
+Allow: /our-story
+Allow: /free-estimate
+Allow: /contact
+
+# Do not crawl client-side state endpoints (there are none, but kept explicit)
+Disallow: /api/
+
+# Sitemap (activate once deployed by removing the # at the start)
+# Sitemap: https://randolphs-upholstery.example/sitemap.xml

@@ -1,11 +1,13 @@
+import { Metadata } from "next";
 import GalleryPage from "@/components/GalleryPage";
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Before & After Gallery | Randolph's Upholstery | Whitman, MA",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Before & After Upholstery Gallery",
   description:
-    "Browse sample before-and-after upholstery comparisons by category — chairs, sofas, antiques, cushions and window treatments — in Whitman, Massachusetts.",
-};
+    "Interactive before and after comparisons of chairs, sofas, antiques, cushions and window treatments. Drag the slider to see each transformation.",
+  path: "/gallery",
+});
 
 export default function Page() {
   return <GalleryPage />;

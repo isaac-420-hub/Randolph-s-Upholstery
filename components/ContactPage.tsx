@@ -9,11 +9,15 @@
  * localStorage and restored on reload; the form NEVER transmits anything and
  * makes this fact obvious on submission. Final CTA uses an inline background
  * image so it renders correctly regardless of stylesheet load order.
+ *
+ * All copy is strictly factual — no invented claims about response times,
+ * guarantees, or communication practices.
  */
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS, useOpenStatus } from "@/lib/site";
+import { BUSINESS } from "@/lib/site";
+import { useOpenStatus } from "@/lib/site-status";
 
 declare module "react" {
   interface StyleHTMLAttributes<T> { href?: string; precedence?: string }
@@ -36,7 +40,7 @@ const MAP_SRC =
   "https://maps.google.com/maps?q=573+Washington+Street,+Whitman,+MA+02382&t=&z=16&ie=UTF8&iwloc=&output=embed";
 const DIRECTIONS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=573+Washington+Street,+Whitman,+MA+02382";
-const IMG_CTA = "images/Home/img-cta.webp";
+const IMG_CTA = "/images/Home/img-cta.webp";
 
 const DRAFT_KEY = "rui-contact-draft";
 type Draft = { name: string; email: string; phone: string; message: string };
@@ -129,9 +133,9 @@ function ContactHero() {
           <p className="ct-eyebrow"><span aria-hidden className="ct-stitch" /> Get in Touch <span aria-hidden className="ct-stitch" /></p>
           <h1 className="ct-h1">Visit the Workshop, <em>Call, or Write</em></h1>
           <p className="ct-hero-sub">
-            We answer every question ourselves — no call centre, no voicemail
-            maze. Drop by during opening hours, call from the list below, or
-            send a short message with photos of your piece.
+            Contact Randolph&apos;s Upholstery &amp; Interiors by phone or email to
+            discuss your upholstery project. Drop by during opening hours, call from
+            the list below, or send a short message with photos of your piece.
           </p>
           <div className="ct-cta-row">
             <a href={`tel:${BUSINESS.phone.replace(/\D/g, "")}`} className="ct-btn-p">
@@ -175,7 +179,7 @@ function ContactInfoCards() {
               <Icon name="phone" className="w-3.5 h-3.5" /> Place a call</a>) },
     { icon: "mail", label: "Write to us", title: "Email the shop",
       body: (<><a href={`mailto:${BUSINESS.email}`} className="ct-card-big ct-card-big--small">{BUSINESS.email}</a>
-             <p className="ct-card-note">We reply to every real enquiry</p></>),
+             <p className="ct-card-note">Email address on file</p></>),
       cta: (<a href={`mailto:${BUSINESS.email}`} className="ct-card-link">
               <Icon name="mail" className="w-3.5 h-3.5" /> Start an email</a>) },
   ];
@@ -336,7 +340,7 @@ function ContactForm() {
           <h2 ref={headRef} tabIndex={-1} className="ct-h2 ct-h2--focus">Tell Us About Your Piece</h2>
           <p className="ct-sub">
             A short description plus any photos you share next is usually enough
-            to start. The shop replies directly during opening hours.
+            to start. Contact us during opening hours to discuss your piece.
           </p>
         </div>
 
@@ -354,8 +358,7 @@ function ContactForm() {
               <h3 className="ct-h2">Your message is displayed on this concept site</h3>
               <p className="ct-success-text">
                 <strong>Nothing was actually sent.</strong> This is a design preview —
-                in the live site the shop would receive this message by email and
-                reply to you directly.
+                in the live site the shop would receive this message by email.
               </p>
               <dl className="ct-success-summary">
                 <div><dt>From</dt><dd>{draft.name || "—"}</dd></div>
@@ -465,8 +468,7 @@ function FinalCTA() {
         <p className="ct-eyebrow ct-eyebrow--center ct-eyebrow--light"><Icon name="spark" className="w-4 h-4" /> Ready when you are</p>
         <h2 className="ct-h2 ct-h2--light">Prefer to talk through the details?</h2>
         <p className="ct-final-sub">
-          Pick up the phone during opening hours or start a free estimate online —
-          the workshop replies to every real enquiry.
+          Pick up the phone during opening hours or start a free estimate online.
         </p>
         <div className="ct-cta-row ct-cta-row--center">
           <a href={`tel:${BUSINESS.phone.replace(/\D/g, "")}`} className="ct-btn-light">
